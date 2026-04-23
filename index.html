@@ -209,7 +209,6 @@
 <body>
     <div class="container">
         <h1>🎮 SUPER MINNU 🎮</h1>
-        <div class="subtitle">Enhanced Edition with Power-ups & Sound!</div>
         
         <canvas id="gameCanvas" width="1000" height="600"></canvas>
         
@@ -907,17 +906,80 @@
                 screenShake *= 0.9;
             }
 
-            // Background
-            ctx.fillStyle = COLORS.sky;
+            // Background - Pastel meadow with rolling hills and trees
+            // Sky (pastel pink)
+            ctx.fillStyle = '#FFE9F1';
             ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-            // Clouds
-            ctx.fillStyle = 'rgba(255, 255, 255, 0.6)';
+            // Rolling hills
+            ctx.fillStyle = '#C8F7C5';
             ctx.beginPath();
-            ctx.ellipse(100, 80, 60, 30, 0, 0, Math.PI * 2);
+            ctx.ellipse(200, canvas.height, 500, 200, 0, Math.PI, 2 * Math.PI);
             ctx.fill();
             ctx.beginPath();
-            ctx.ellipse(800, 150, 80, 40, 0, 0, Math.PI * 2);
+            ctx.ellipse(700, canvas.height, 600, 250, 0, Math.PI, 2 * Math.PI);
+            ctx.fill();
+
+            // Distant hills (slightly darker)
+            ctx.fillStyle = '#B3E6A3';
+            ctx.beginPath();
+            ctx.ellipse(420, canvas.height - 60, 400, 150, 0, Math.PI, 2 * Math.PI);
+            ctx.fill();
+
+            // Simple stylized trees
+            function drawTree(x, y, scale = 1) {
+                // trunk
+                ctx.fillStyle = '#8B5E3C';
+                ctx.fillRect(x, y, 10 * scale, 30 * scale);
+                // leaves (pastel pink blobs for a friendly look)
+                ctx.fillStyle = '#FFB6C1';
+                ctx.beginPath();
+                ctx.ellipse(x + 5 * scale, y - 10 * scale, 25 * scale, 20 * scale, 0, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.fillStyle = '#FFD1E6';
+                ctx.beginPath();
+                ctx.ellipse(x - 10 * scale, y - 5 * scale, 18 * scale, 14 * scale, 0, 0, Math.PI * 2);
+                ctx.fill();
+            }
+            drawTree(120, 420, 1);
+            drawTree(300, 430, 0.9);
+            drawTree(520, 440, 1.2);
+            drawTree(860, 430, 1);
+
+            // Decorative pig-like silhouettes (stylized, original shapes)
+            function drawPig(x, y, scale = 1) {
+                // body / head (simple circle)
+                ctx.fillStyle = '#FFD1D1';
+                ctx.beginPath();
+                ctx.arc(x, y, 20 * scale, 0, Math.PI * 2);
+                ctx.fill();
+                // snout
+                ctx.fillStyle = '#FFC0CB';
+                ctx.beginPath();
+                ctx.arc(x, y + 6 * scale, 6 * scale, 0, Math.PI * 2);
+                ctx.fill();
+                // cheeks / ears
+                ctx.beginPath();
+                ctx.arc(x - 8 * scale, y - 6 * scale, 6 * scale, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.beginPath();
+                ctx.arc(x + 8 * scale, y - 6 * scale, 6 * scale, 0, Math.PI * 2);
+                ctx.fill();
+                // ears (small triangles)
+                ctx.fillStyle = '#FFD1D1';
+                ctx.fillRect(x - 14 * scale, y - 18 * scale, 6 * scale, 6 * scale);
+                ctx.fillRect(x + 8 * scale, y - 18 * scale, 6 * scale, 6 * scale);
+            }
+            drawPig(850, 150, 1);
+            drawPig(150, 120, 0.8);
+
+            // Friendly clouds (brighter)
+            ctx.fillStyle = 'rgba(255, 255, 255, 0.9)';
+            ctx.beginPath();
+            ctx.ellipse(120, 80, 60, 30, 0, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.beginPath();
+            ctx.ellipse(780, 120, 80, 40, 0, 0, Math.PI * 2);
             ctx.fill();
 
             // Draw platforms
