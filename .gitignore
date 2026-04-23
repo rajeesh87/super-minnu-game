@@ -1,0 +1,31 @@
+# OS Files
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+
+# IDE
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+
+# Node (if using any build tools)
+node_modules/
+dist/
+build/
+
+# Python (if using any Python tools)
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+.Python
+venv/
+env/
+
+# Misc
+.env
+.env.local
+*.log
